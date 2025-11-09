@@ -1,0 +1,43 @@
+name: Multi-Platform Matrix Build with Artifacts
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }} | Node v${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [16, 18, 20]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: matrix-99cabaf
+        run: echo "Running build for OS=${{ matrix.os }}, Node=${{ matrix.node }}"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependencies
+        run: |
+          echo "Simulating dependency installation..."
+          echo "Done!"
+
+      - name: Generate build artifact
+        run: |
+          echo "Build output for OS=${{ matrix.os }} and Node v${{ matrix.node }}" > output-${{ matrix.os }}-node${{ matrix.node }}.txt
+          echo "Timestamp: $(date)" >> output-${{ matrix.os }}-node${{ matrix.node }}.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-99cabaf-${{ matrix.os }}-node${{ matrix.node }}
+          path: output-${{ matrix.os }}-node${{ matrix.node }}.txt
